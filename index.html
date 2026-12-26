@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090B">
+  <meta name="description" content="A special Christmas surprise awaits you.">
+
+  <title>Christmas Surprise | Fam</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <main class="app">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/Fam-Logo.webp" alt="Fam logo" class="brand-logo">
+        <div class="brand-text">
+          <strong>famapp</strong>
+          <span>by trio</span>
+        </div>
+      </div>
+
+      <div class="christmas-pill">
+        <span class="live-dot"></span>
+        CHRISTMAS EDITION REWARDS
+      </div>
+    </header>
+
+    <!-- PROGRESS -->
+    <div class="progress-area">
+      <div class="progress-meta">
+        <span id="stepLabel">YOUR REWARD</span>
+        <span id="stepCount">01 / 06</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 1: WELCOME -->
+    <section class="page active" id="page1">
+      <div class="welcome-card panel">
+        <div class="gif-frame welcome-gif">
+          <div class="tenor-gif-embed"
+            data-postid="26820979"
+            data-share-method="host"
+            data-aspect-ratio="1"
+            data-width="100%">
+          </div>
+        </div>
+
+        <div class="eyebrow"><span></span> THE FESTIVE DROP IS HERE</div>
+
+        <h1>It's giving<br><span class="text-gradient">Christmas magic.</span></h1>
+
+        <p class="description">
+          We've got a little surprise waiting for you.
+          Ready to unwrap some festive happiness?
+        </p>
+
+        <button class="primary-btn" id="yesBtn">
+          Let's unwrap it
+          <span class="button-icon">↗</span>
+        </button>
+
+        <div class="trust-line">
+          <span>✦</span> A little festive surprise, made for you
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: USERNAME -->
+    <section class="page" id="page2">
+      <div class="panel content-panel">
+        <div class="step-chip">01 — ACCOUNT CHECK</div>
+
+        <div class="gif-frame username-gif">
+          <div class="tenor-gif-embed"
+            data-postid="24525300"
+            data-share-method="host"
+            data-aspect-ratio="1"
+            data-width="100%">
+          </div>
+        </div>
+
+        <h2>Who's getting<br><span class="text-gradient">the surprise?</span></h2>
+
+        <p class="description">
+          Let's confirm the Fam username associated with your experience.
+        </p>
+
+        <label for="username">FAM USERNAME</label>
+
+        <div class="input-wrap">
+          <span class="input-at">@</span>
+          <input id="username" type="text" value="nayankpatel@fam" readonly>
+          <span class="verified-icon">✓</span>
+        </div>
+
+        <button class="secondary-btn" id="enterUsernameBtn">
+          Confirm username
+        </button>
+
+        <p class="typing-status" id="typingStatus" aria-live="polite"></p>
+
+        <button class="primary-btn hidden" id="usernameNextBtn">
+          Continue <span class="button-icon">↗</span>
+        </button>
+
+        <p class="small-note">Your username is shown for this reward.</p>
+      </div>
+    </section>
+
+    <!-- PAGE 3: REWARD DASHBOARD -->
+    <section class="page" id="page3">
+      <div class="panel reward-panel">
+
+        <div class="dashboard-top">
+          <div>
+            <div class="step-chip">02 — REWARD DROP</div>
+            <h2>Your festive<br>reward is here.</h2>
+          </div>
+          <div class="top-decoration tenor-gif-embed"
+            data-postid="15712656"
+            data-share-method="host"
+            data-aspect-ratio="1"
+            data-width="100%">
+            <a href="https://tenor.com/view/santa-claus-santa-christmas-edmotions-run-gif-15712656">Santa Claus Santa Sticker</a>
+            from <a href="https://tenor.com/search/santa+claus-stickers">Santa Claus Stickers</a>
+          </div>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-header">
+            <span>YOUR REWARD</span>
+            <span class="balance-status">● UNLOCKED</span>
+          </div>
+
+          <div class="balance-amount">₹10</div>
+
+          <div class="balance-footer">
+            <span>Christmas reward</span>
+            <span class="reward-tag">✦ REWARD #10</span>
+          </div>
+
+          <div class="balance-decoration">✦</div>
+        </div>
+
+        <div class="bonus-card">
+          <div class="bonus-icon">🎁</div>
+          <div class="bonus-copy">
+            <span>EXTRA FESTIVE BONUS</span>
+            <div class="tenor-gif-embed bonus-tenor"
+              data-postid="25210096"
+              data-share-method="host"
+              data-aspect-ratio="1"
+              data-width="100%">
+              <a href="https://tenor.com/view/jorrbox-jorrparivar-digital-pratik-jorrbox-digital-pratik-jorrparivar-jorrbox-gif-25210096">Jorrbox Jorrparivar Sticker</a>
+              from <a href="https://tenor.com/search/jorrbox-stickers">Jorrbox Stickers</a>
+            </div>
+            <strong>+ ₹100</strong>
+            <small>A little extra Christmas joy!</small>
+          </div>
+          <div class="bonus-spark">✧</div>
+        </div>
+
+        <div class="reward-total">
+          <div>
+            <span>TOTAL DISPLAYED VALUE</span>
+            <small>Demo reward + bonus</small>
+          </div>
+          <strong>₹110</strong>
+        </div>
+
+        <div class="demo-notice">
+          <span>ⓘ</span>
+          <p>
+            Congratulations! you have won an exclusive reward from FamApp by Trio.
+          </p>
+        </div>
+
+        <button class="primary-btn" id="acceptBtn">
+          Claim reward
+          <span class="button-icon">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CELEBRATION -->
+    <section class="page" id="page4">
+      <div class="panel content-panel celebration-panel">
+        <div class="step-chip">03 — FESTIVE MODE</div>
+
+        <div class="gif-frame celebration-gif">
+          <div class="tenor-gif-embed"
+            data-postid="8298436320248079610"
+            data-share-method="host"
+            data-aspect-ratio="1"
+            data-width="100%">
+          </div>
+        </div>
+
+        <div class="eyebrow"><span></span> IT'S CELEBRATION TIME</div>
+
+        <h1>Ho Ho <span class="text-gradient">Ho!</span></h1>
+
+        <p class="description">
+          Your Christmas reward is getting closer.
+          There's still one more thing to unwrap!
+        </p>
+
+        <button class="primary-btn" id="celebrationNextBtn">
+          Keep going <span class="button-icon">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: GIFT READY -->
+    <section class="page" id="page5">
+      <div class="panel content-panel">
+        <div class="step-chip">04 — FINAL UNWRAP</div>
+
+        <div class="gift-stage">
+          <div class="gift-aura"></div>
+          <div class="gift-big tenor-gif-embed"
+            data-postid="26205416"
+            data-share-method="host"
+            data-aspect-ratio="1.77778"
+            data-width="100%">
+            <a href="https://tenor.com/view/shenmue-shenmue-santa-shenmue-did-somebody-say-presents-did-somebody-say-presents-christmas-presents-gif-26205416">Shenmue Shenmue Santa GIF</a>
+            from <a href="https://tenor.com/search/shenmue-gifs">Shenmue GIFs</a>
+          </div>
+          <span class="gift-star gift-star-one">✦</span>
+          <span class="gift-star gift-star-two">✧</span>
+          <span class="gift-star gift-star-three">❄</span>
+        </div>
+
+        <h1>One last<br><span class="text-gradient">little surprise.</span></h1>
+
+        <p class="description">
+          Your Christmas gift is ready.
+          Tap below and let the festive moment begin.
+        </p>
+
+        <button class="primary-btn" id="openGiftBtn">
+          Open my gift
+          <span class="button-icon">↗</span>
+        </button>
+
+        <p class="small-note">Make sure your fam id is active.</p>
+        <p class="small-note" id="giftPlaybackStatus" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- PAGE 6: FINAL -->
+    <section class="page" id="page6">
+      <div class="panel content-panel final-panel">
+        <div class="final-lights">
+          <span>●</span><span>●</span><span>●</span>
+          <span>●</span><span>●</span><span>●</span>
+        </div>
+
+        <div class="gif-frame final-gif">
+          <div class="tenor-gif-embed"
+            data-postid="11503506469982527610"
+            data-share-method="host"
+            data-aspect-ratio="0.559322"
+            data-width="100%">
+          </div>
+        </div>
+
+        <div class="eyebrow"><span></span> Kese Laga Mera Majak!!</div>
+
+        <div class="gif-frame final-message-gif">
+          <div class="tenor-gif-embed"
+            data-postid="10933863852470016852"
+            data-share-method="host"
+            data-aspect-ratio="1"
+            data-width="100%">
+            <a href="https://tenor.com/view/christmas-cat-christmas-merry-christmas-noonnu-noonnuyah-gif-10933863852470016852">Christmas Cat Merry Christmas Sticker</a>
+            from <a href="https://tenor.com/search/christmas+cat-stickers">Christmas Cat Stickers</a>
+          </div>
+        </div>
+
+        <p class="description">
+          Aur pado 10₹ ke chakkar me madarchodo.
+        </p>
+
+        <div class="gif-frame audio-wave-gif">
+          <div class="tenor-gif-embed"
+            data-postid="1587369513576597465"
+            data-share-method="host"
+            data-aspect-ratio="7.78125"
+            data-width="100%">
+            <a href="https://tenor.com/view/audio-audio-wave-benjammins-dancing-to-music-dancing-to-the-beat-gif-1587369513576597465">Audio Audio Wave Sticker</a>
+            from <a href="https://tenor.com/search/audio-stickers">Audio Stickers</a>
+          </div>
+        </div>
+
+        <div class="final-message">
+          MADE BY <span>♥</span> NAYANK PATEL AN PROFESSIONL PRANKSTER
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <img src="assets/Fam-Watermark.webp" alt="FamApp by trio" class="watermark">
+      <p>Bhejo apne dosto ko</p>
+      <span id="footerStep">01 / 06</span>
+    </footer>
+
+  </main>
+
+  <audio id="giftAudio" src="assets/gift.mp3" preload="none" loop></audio>
+
+  <script async src="https://tenor.com/embed.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

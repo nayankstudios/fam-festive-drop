@@ -1,4 +1,3 @@
-
 "use strict";
 
 // ======================================
@@ -29,9 +28,7 @@ const typingStatus = document.getElementById("typingStatus");
 
 const openGiftBtn = document.getElementById("openGiftBtn");
 const giftAudio = document.getElementById("giftAudio");
-const audioStatus = document.getElementById("audioStatus");
 const giftPlaybackStatus = document.getElementById("giftPlaybackStatus");
-const equalizer = document.getElementById("equalizer");
 
 // ======================================
 // BUTTON SOUND EFFECTS
@@ -93,19 +90,14 @@ let buttonAudioContext;
 
 function playButtonSound(buttonId) {
   const AudioContextConstructor = window.AudioContext;
-  if (!AudioContextConstructor) {
-    console.error("Web Audio API is unavailable; button sound effects cannot play.");
-    return;
-  }
+  if (!AudioContextConstructor) return;
 
   if (!buttonAudioContext) {
     buttonAudioContext = new AudioContextConstructor();
   }
 
   if (buttonAudioContext.state === "suspended") {
-    buttonAudioContext.resume().catch((error) => {
-      console.error("Could not start button sound effects:", error);
-    });
+    buttonAudioContext.resume().catch(() => {});
   }
 
   const profile = buttonSoundProfiles[buttonId] || buttonSoundProfiles.default;
@@ -137,7 +129,6 @@ function playButtonSound(buttonId) {
 
 document.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
-
   const button = event.target.closest("button");
   if (button) {
     playButtonSound(button.id);
@@ -160,9 +151,7 @@ const stepNames = [
 ];
 
 function showPage(pageNumber) {
-  if (pageNumber < 1 || pageNumber > CONFIG.totalPages) {
-    return;
-  }
+  if (pageNumber < 1 || pageNumber > CONFIG.totalPages) return;
 
   pages.forEach((page, index) => {
     page.classList.toggle("active", index === pageNumber - 1);
@@ -179,10 +168,7 @@ function showPage(pageNumber) {
   footerStep.textContent = `${formattedStep} / ${totalSteps}`;
   stepLabel.textContent = stepNames[pageNumber - 1];
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ======================================
@@ -195,7 +181,6 @@ function typeUsername() {
   if (typingStarted) return;
 
   typingStarted = true;
-
   enterUsernameBtn.disabled = true;
   enterUsernameBtn.textContent = "Confirming...";
 
@@ -210,7 +195,6 @@ function typeUsername() {
 
     if (index >= CONFIG.username.length) {
       clearInterval(interval);
-
       typingStatus.textContent = "✓ Username confirmed!";
       enterUsernameBtn.textContent = "✓ Confirmed";
 
@@ -232,10 +216,7 @@ document.getElementById("yesBtn").addEventListener("click", () => {
 enterUsernameBtn.addEventListener("click", typeUsername);
 
 usernameNextBtn.addEventListener("click", () => {
-  if (!typingStarted || usernameInput.value !== CONFIG.username) {
-    return;
-  }
-
+  if (!typingStarted || usernameInput.value !== CONFIG.username) return;
   showPage(3);
 });
 
@@ -258,32 +239,12 @@ function getGiftAudioErrorMessage(error) {
 
   if (error && error.name === "NotSupportedError") {
     if (location.protocol === "file:") {
-      return "This browser could not load audio from the local file page. Open the site through a local web server, such as VS Code Live Server.";
+      return "This browser could not load audio from the local file page. Open the site through a local web server.";
     }
-
     return "Your browser could not play assets/gift.mp3. Check that MP3 audio is supported.";
   }
 
-  if (!giftAudio.error) {
-    return "Music playback failed. Check your browser's audio settings and try again.";
-  }
-
-  switch (giftAudio.error.code) {
-    case MediaError.MEDIA_ERR_ABORTED:
-      return "Audio loading was interrupted. Try opening the gift again.";
-    case MediaError.MEDIA_ERR_NETWORK:
-      return "Could not load assets/gift.mp3. Check that it is in the assets folder.";
-    case MediaError.MEDIA_ERR_DECODE:
-      return "The browser could not decode assets/gift.mp3. The file may be damaged.";
-    case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED:
-      if (location.protocol === "file:") {
-        return "This browser could not load audio from the local file page. Open the site through a local web server, such as VS Code Live Server.";
-      }
-
-      return "The browser could not play assets/gift.mp3. Check MP3 compatibility.";
-    default:
-      return "Music playback failed. Check your browser's audio settings and try again.";
-  }
+  return "Music playback failed. Check assets/gift.mp3 and your browser's audio settings.";
 }
 
 openGiftBtn.addEventListener("click", async () => {
@@ -294,81 +255,15 @@ openGiftBtn.addEventListener("click", async () => {
 
   try {
     giftAudio.loop = true;
-
-    // Start playback from the user's button click.
     await giftAudio.play();
-
     showPage(6);
-
-    if (audioStatus) {
-      audioStatus.textContent = "Your Christmas music is playing";
-    }
-    giftPlaybackStatus.hidden = true;
-    if (equalizer) {
-      equalizer.classList.add("playing");
-    }
-
   } catch (error) {
-    console.error("Audio playback error:", error, {
-      source: giftAudio.currentSrc,
-      mediaErrorCode: giftAudio.error ? giftAudio.error.code : null
-    });
-
     const message = getGiftAudioErrorMessage(error);
-    if (audioStatus) {
-      audioStatus.textContent = message;
-    }
     giftPlaybackStatus.textContent = message;
     giftPlaybackStatus.hidden = false;
-    if (equalizer) {
-      equalizer.classList.remove("playing");
-    }
 
     openGiftBtn.disabled = false;
-    openGiftBtn.innerHTML =
-      'Open my gift <span class="button-icon">↗</span>';
-  }
-});
-
-// ======================================
-// AUDIO STATUS
-// ======================================
-
-giftAudio.addEventListener("playing", () => {
-  if (audioStatus) {
-    audioStatus.textContent = "Your Christmas music is playing";
-  }
-  if (equalizer) {
-    equalizer.classList.add("playing");
-  }
-});
-
-giftAudio.addEventListener("pause", () => {
-  if (audioStatus) {
-    audioStatus.textContent = "Music paused";
-  }
-  if (equalizer) {
-    equalizer.classList.remove("playing");
-  }
-});
-
-giftAudio.addEventListener("error", () => {
-  console.error("Could not load gift audio:", {
-    source: giftAudio.currentSrc,
-    mediaErrorCode: giftAudio.error ? giftAudio.error.code : null
-  });
-
-  const message = getGiftAudioErrorMessage();
-  giftPlaybackStatus.textContent = message;
-  giftPlaybackStatus.hidden = false;
-
-  if (currentPage === 6) {
-    if (audioStatus) {
-      audioStatus.textContent = message;
-    }
-    if (equalizer) {
-      equalizer.classList.remove("playing");
-    }
+    openGiftBtn.innerHTML = 'Open my gift <span class="button-icon">›</span>';
   }
 });
 
@@ -382,16 +277,13 @@ function createSnow() {
 
   for (let i = 0; i < 30; i++) {
     const snowflake = document.createElement("span");
-
     snowflake.className = "snowflake";
     snowflake.textContent =
       snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
-
     snowflake.style.left = `${Math.random() * 100}%`;
     snowflake.style.fontSize = `${7 + Math.random() * 10}px`;
     snowflake.style.animationDuration = `${8 + Math.random() * 12}s`;
     snowflake.style.animationDelay = `${Math.random() * 12}s`;
-
     snowLayer.appendChild(snowflake);
   }
 }
@@ -402,7 +294,6 @@ function createSnow() {
 
 function initializeWebsite() {
   usernameInput.value = CONFIG.username;
-
   createSnow();
   showPage(1);
 }

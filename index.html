@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090B">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="A special Christmas surprise awaits you.">
 
-  <title>Christmas Surprise | Fam</title>
+  <title>Christmas Surprise | FamX</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,26 +22,25 @@
 
   <main class="app">
 
-    <!-- HEADER -->
+    <!-- TOP FAMX HEADER -->
     <header class="topbar">
       <div class="brand">
         <img src="assets/Fam-Logo.webp" alt="Fam logo" class="brand-logo">
         <div class="brand-text">
-          <strong>famapp</strong>
-          <span>by trio</span>
+          <strong>fam<span>X</span>teens</strong>
         </div>
       </div>
 
-      <div class="christmas-pill">
-        <span class="live-dot"></span>
-        CHRISTMAS EDITION REWARDS
+      <div class="topbar-actions">
+        <div class="icon-circle" title="Rewards">✦</div>
+        <div class="icon-circle" title="Notifications">🔔</div>
       </div>
     </header>
 
-    <!-- PROGRESS -->
+    <!-- PROGRESS BAR -->
     <div class="progress-area">
       <div class="progress-meta">
-        <span id="stepLabel">YOUR REWARD</span>
+        <span id="stepLabel">YOUR SURPRISE</span>
         <span id="stepCount">01 / 06</span>
       </div>
       <div class="progress-track">
@@ -50,9 +48,36 @@
       </div>
     </div>
 
-    <!-- PAGE 1: WELCOME -->
+    <!-- PAGE 1: WELCOME (FAMX WALLET STYLE) -->
     <section class="page active" id="page1">
-      <div class="welcome-card panel">
+      <div class="wallet-hero">
+        <p class="wallet-label">Festive reward drop</p>
+        <div class="wallet-balance">
+          <span class="rupee">₹</span>110.00
+          <span class="eye-icon">◉</span>
+        </div>
+      </div>
+
+      <div class="panel content-panel">
+        <div class="sheet-handle"></div>
+
+        <div class="quick-grid">
+          <div class="quick-card qr-card">
+            <div class="qr-preview">◫</div>
+            <div class="quick-footer">
+              <span>My QR Code</span>
+              <span>›</span>
+            </div>
+          </div>
+          <div class="quick-card famx-card">
+            <div class="famx-card-brand">fam<span>X</span></div>
+            <div class="quick-footer">
+              <span>My FamX Card</span>
+              <span>›</span>
+            </div>
+          </div>
+        </div>
+
         <div class="gif-frame welcome-gif">
           <div class="tenor-gif-embed"
             data-postid="26820979"
@@ -62,9 +87,7 @@
           </div>
         </div>
 
-        <div class="eyebrow"><span></span> THE FESTIVE DROP IS HERE</div>
-
-        <h1>It's giving<br><span class="text-gradient">Christmas magic.</span></h1>
+        <h1>It's giving <span class="text-gold">Christmas magic.</span></h1>
 
         <p class="description">
           We've got a little surprise waiting for you.
@@ -73,7 +96,7 @@
 
         <button class="primary-btn" id="yesBtn">
           Let's unwrap it
-          <span class="button-icon">↗</span>
+          <span class="button-icon">›</span>
         </button>
 
         <div class="trust-line">
@@ -82,9 +105,10 @@
       </div>
     </section>
 
-    <!-- PAGE 2: USERNAME -->
+    <!-- PAGE 2: USERNAME (FAMX CHECK STYLE) -->
     <section class="page" id="page2">
       <div class="panel content-panel">
+        <div class="sheet-handle"></div>
         <div class="step-chip">01 — ACCOUNT CHECK</div>
 
         <div class="gif-frame username-gif">
@@ -96,7 +120,7 @@
           </div>
         </div>
 
-        <h2>Who's getting<br><span class="text-gradient">the surprise?</span></h2>
+        <h2>Who's getting <span class="text-gold">the surprise?</span></h2>
 
         <p class="description">
           Let's confirm the Fam username associated with your experience.
@@ -117,84 +141,78 @@
         <p class="typing-status" id="typingStatus" aria-live="polite"></p>
 
         <button class="primary-btn hidden" id="usernameNextBtn">
-          Continue <span class="button-icon">↗</span>
+          Continue <span class="button-icon">›</span>
         </button>
 
         <p class="small-note">Your username is shown for this reward.</p>
       </div>
     </section>
 
-    <!-- PAGE 3: REWARD DASHBOARD -->
+    <!-- PAGE 3: REWARD DASHBOARD (FAMX PAYMENT SUCCESS & HISTORY STYLE) -->
     <section class="page" id="page3">
       <div class="panel reward-panel">
-
-        <div class="dashboard-top">
-          <div>
-            <div class="step-chip">02 — REWARD DROP</div>
-            <h2>Your festive<br>reward is here.</h2>
-          </div>
-          <div class="top-decoration tenor-gif-embed"
-            data-postid="15712656"
-            data-share-method="host"
-            data-aspect-ratio="1"
-            data-width="100%">
-            <a href="https://tenor.com/view/santa-claus-santa-christmas-edmotions-run-gif-15712656">Santa Claus Santa Sticker</a>
-            from <a href="https://tenor.com/search/santa+claus-stickers">Santa Claus Stickers</a>
+        <div class="success-hero">
+          <div class="amount-big">₹110</div>
+          <div class="amount-sub">to nayankpatel@fam</div>
+          <div class="success-check-circle">✓</div>
+          <div class="speed-pill">⚡ Paid in 0.45 s</div>
+          <div class="txn-meta">
+            <span>28 Dec 2026 at 03:35 PM</span>
+            <span>TXN ID: FMPIB3289003166</span>
           </div>
         </div>
 
-        <div class="balance-card">
-          <div class="balance-header">
-            <span>YOUR REWARD</span>
-            <span class="balance-status">● UNLOCKED</span>
+        <div class="history-section">
+          <div class="history-header">
+            <span>December <small>2026</small></span>
+            <strong>₹110.00</strong>
           </div>
 
-          <div class="balance-amount">₹10</div>
-
-          <div class="balance-footer">
-            <span>Christmas reward</span>
-            <span class="reward-tag">✦ REWARD #10</span>
-          </div>
-
-          <div class="balance-decoration">✦</div>
-        </div>
-
-        <div class="bonus-card">
-          <div class="bonus-icon">🎁</div>
-          <div class="bonus-copy">
-            <span>EXTRA FESTIVE BONUS</span>
-            <div class="tenor-gif-embed bonus-tenor"
-              data-postid="25210096"
-              data-share-method="host"
-              data-aspect-ratio="1"
-              data-width="100%">
-              <a href="https://tenor.com/view/jorrbox-jorrparivar-digital-pratik-jorrbox-digital-pratik-jorrparivar-jorrbox-gif-25210096">Jorrbox Jorrparivar Sticker</a>
-              from <a href="https://tenor.com/search/jorrbox-stickers">Jorrbox Stickers</a>
+          <div class="history-item">
+            <div class="history-avatar">
+              <div class="top-decoration tenor-gif-embed"
+                data-postid="15712656"
+                data-share-method="host"
+                data-aspect-ratio="1"
+                data-width="100%">
+              </div>
             </div>
-            <strong>+ ₹100</strong>
-            <small>A little extra Christmas joy!</small>
+            <div class="history-info">
+              <strong>Christmas Reward</strong>
+              <small>UNLOCKED • REWARD #10</small>
+            </div>
+            <div class="history-amt plus">+₹10</div>
           </div>
-          <div class="bonus-spark">✧</div>
+
+          <div class="history-item">
+            <div class="history-avatar">
+              <div class="bonus-tenor tenor-gif-embed"
+                data-postid="25210096"
+                data-share-method="host"
+                data-aspect-ratio="1"
+                data-width="100%">
+              </div>
+            </div>
+            <div class="history-info">
+              <strong>Extra Festive Bonus</strong>
+              <small>A little extra Christmas joy!</small>
+            </div>
+            <div class="history-amt plus">+₹100</div>
+          </div>
         </div>
 
-        <div class="reward-total">
-          <div>
-            <span>TOTAL DISPLAYED VALUE</span>
-            <small>Demo reward + bonus</small>
+        <div class="action-row-card">
+          <div class="action-icon">₹</div>
+          <div class="action-copy">
+            <strong>View your reward details</strong>
+            <small>Exclusive reward from FamApp by Trio</small>
           </div>
-          <strong>₹110</strong>
-        </div>
-
-        <div class="demo-notice">
-          <span>ⓘ</span>
-          <p>
-            Congratulations! you have won an exclusive reward from FamApp by Trio.
-          </p>
+          <span class="row-arrow">›</span>
         </div>
 
         <button class="primary-btn" id="acceptBtn">
           Claim reward
-          <span class="button-icon">↗</span>
+          <span class="button-icon">›</span>
         </button>
       </div>
     </section>
@@ -202,6 +220,7 @@
     <!-- PAGE 4: CELEBRATION -->
     <section class="page" id="page4">
       <div class="panel content-panel celebration-panel">
+        <div class="sheet-handle"></div>
         <div class="step-chip">03 — FESTIVE MODE</div>
 
         <div class="gif-frame celebration-gif">
@@ -213,9 +232,9 @@
           </div>
         </div>
 
-        <div class="eyebrow"><span></span> IT'S CELEBRATION TIME</div>
+        <div class="speed-pill">⚡ IT'S CELEBRATION TIME</div>
 
-        <h1>Ho Ho <span class="text-gradient">Ho!</span></h1>
+        <h1>Ho Ho <span class="text-gold">Ho!</span></h1>
 
         <p class="description">
           Your Christmas reward is getting closer.
@@ -223,15 +242,21 @@
         </p>
 
         <button class="primary-btn" id="celebrationNextBtn">
-          Keep going <span class="button-icon">↗</span>
+          Keep going <span class="button-icon">›</span>
         </button>
       </div>
     </section>
 
-    <!-- PAGE 5: GIFT READY -->
+    <!-- PAGE 5: GIFT READY (FAMX ULTRA CARD STYLE) -->
     <section class="page" id="page5">
-      <div class="panel content-panel">
+      <div class="panel content-panel ultra-panel">
+        <div class="sheet-handle"></div>
         <div class="step-chip">04 — FINAL UNWRAP</div>
+
+        <div class="ultra-heading">
+          <span>Upgrade to</span>
+          <strong>ULTRA</strong>
+        </div>
 
         <div class="gift-stage">
           <div class="gift-aura"></div>
@@ -240,15 +265,10 @@
             data-share-method="host"
             data-aspect-ratio="1.77778"
             data-width="100%">
-            <a href="https://tenor.com/view/shenmue-shenmue-santa-shenmue-did-somebody-say-presents-did-somebody-say-presents-christmas-presents-gif-26205416">Shenmue Shenmue Santa GIF</a>
-            from <a href="https://tenor.com/search/shenmue-gifs">Shenmue GIFs</a>
           </div>
-          <span class="gift-star gift-star-one">✦</span>
-          <span class="gift-star gift-star-two">✧</span>
-          <span class="gift-star gift-star-three">❄</span>
         </div>
 
-        <h1>One last<br><span class="text-gradient">little surprise.</span></h1>
+        <h1>One last <span class="text-gold">little surprise.</span></h1>
 
         <p class="description">
           Your Christmas gift is ready.
@@ -257,7 +277,7 @@
 
         <button class="primary-btn" id="openGiftBtn">
           Open my gift
-          <span class="button-icon">↗</span>
+          <span class="button-icon">›</span>
         </button>
 
         <p class="small-note">Make sure your fam id is active.</p>
@@ -268,6 +288,8 @@
     <!-- PAGE 6: FINAL -->
     <section class="page" id="page6">
       <div class="panel content-panel final-panel">
+        <div class="sheet-handle"></div>
+
         <div class="final-lights">
           <span>●</span><span>●</span><span>●</span>
           <span>●</span><span>●</span><span>●</span>
@@ -282,7 +304,7 @@
           </div>
         </div>
 
-        <div class="eyebrow"><span></span> Kese Laga Mera Majak!!</div>
+        <div class="speed-pill">Kese Laga Mera Majak!!</div>
 
         <div class="gif-frame final-message-gif">
           <div class="tenor-gif-embed"
@@ -290,13 +312,11 @@
             data-share-method="host"
             data-aspect-ratio="1"
             data-width="100%">
-            <a href="https://tenor.com/view/christmas-cat-christmas-merry-christmas-noonnu-noonnuyah-gif-10933863852470016852">Christmas Cat Merry Christmas Sticker</a>
-            from <a href="https://tenor.com/search/christmas+cat-stickers">Christmas Cat Stickers</a>
           </div>
         </div>
 
         <p class="description">
-          Aur pado 10₹ ke chakkar me madarchodo.
+          Aur pado ₹10 ke chakkar me! April Fool in December!
         </p>
 
         <div class="gif-frame audio-wave-gif">
@@ -305,13 +325,11 @@
             data-share-method="host"
             data-aspect-ratio="7.78125"
             data-width="100%">
-            <a href="https://tenor.com/view/audio-audio-wave-benjammins-dancing-to-music-dancing-to-the-beat-gif-1587369513576597465">Audio Audio Wave Sticker</a>
-            from <a href="https://tenor.com/search/audio-stickers">Audio Stickers</a>
           </div>
         </div>
 
         <div class="final-message">
-          MADE BY <span>♥</span> NAYANK PATEL AN PROFESSIONL PRANKSTER
+          MADE BY <span>♥</span> NAYANK PATEL • PRANKSTER
         </div>
       </div>
     </section>
@@ -324,6 +342,30 @@
     </footer>
 
   </main>
+
+  <!-- FAMX BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav">
+    <div class="nav-item">
+      <span class="nav-icon">🏛</span>
+      <span class="nav-label">Bank</span>
+    </div>
+    <div class="nav-item active">
+      <span class="nav-icon">✕</span>
+      <span class="nav-label">Wallet</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">⊞</span>
+      <span class="nav-label">Pay</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">🏆</span>
+      <span class="nav-label">Rewards</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">▤</span>
+      <span class="nav-label">Keeper</span>
+    </div>
+  </nav>
 
   <audio id="giftAudio" src="assets/gift.mp3" preload="none" loop></audio>
 
